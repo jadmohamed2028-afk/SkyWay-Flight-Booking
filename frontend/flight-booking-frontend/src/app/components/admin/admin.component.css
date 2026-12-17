@@ -1,0 +1,31 @@
+.card {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  font-weight: 700;
+}
+
+h3 {
+  font-weight: 600;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-control {
+  min-height: 45px;
+}
+
+table {
+  vertical-align: middle;
+  text-align: center;
+}
+
+.btn {
+  margin-right: 5px;
+}

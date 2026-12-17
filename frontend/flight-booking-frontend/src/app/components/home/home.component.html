@@ -1,0 +1,137 @@
+<nav class="navbar navbar-expand-lg navbar-dark probootstrap_navbar">
+  <div class="container">
+
+    <a class="navbar-brand" routerLink="/">SkyWay</a>
+
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse" data-bs-target="#mainMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainMenu">
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/flights">Flights</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/booking">Booking</a>
+        </li>
+         <li class="nav-item">
+            <a class="nav-link" routerLink="/admin">Admin</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/my-bookings">My Bookings</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contact">Contact</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+<section class="probootstrap-cover overflow-hidden relative"
+  style="background-image: url('assets/images/bg_1.jpg');">
+
+  <div class="overlay"></div>
+
+  <div class="container">
+    <div class="row align-items-center">
+
+      <div class="col-md-6">
+        <h1 class="heading mb-3 display-4 font-light">
+          Explore The World With SkyWay
+        </h1>
+
+        <p class="lead mb-4">
+          Find your flight and book your next journey with ease.
+        </p>
+      </div>
+
+      <div class="col-md-6">
+        <form class="probootstrap-form" (ngSubmit)="searchFlights()">
+
+  <h3 class="mb-4">Search Flights</h3>
+
+  <div class="form-group mb-3">
+    <label>From</label>
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Departure city"
+      [(ngModel)]="from"
+      name="from"
+      required>
+  </div>
+
+  <div class="form-group mb-3">
+    <label>To</label>
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Destination city"
+      [(ngModel)]="to"
+      name="to"
+      required>
+  </div>
+
+  <div class="form-group mb-4">
+    <label>Departure Date</label>
+    <input
+      type="date"
+      class="form-control"
+      [(ngModel)]="date"
+      name="date"
+      required>
+  </div>
+
+  <button type="submit" class="btn btn-primary w-100">
+    Search Flights
+  </button>
+
+</form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="probootstrap_section">
+  <div class="container text-center">
+    <h2 class="display-4 border-bottom probootstrap-section-heading">
+      Why Choose SkyWay?
+    </h2>
+
+    <div class="row mt-5">
+
+      <div class="col-md-4 mb-4">
+        <h4>Easy Booking</h4>
+        <p>Book your flights easily and quickly.</p>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <h4>Best Destinations</h4>
+        <p>Explore different destinations around the world.</p>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <h4>Customer Support</h4>
+        <p>We are here to help you with your journey.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="probootstrap_section bg-light text-center">
+  <div class="container">
+    <p>© 2026 SkyWay Flight Booking System</p>
+  </div>
+</footer>

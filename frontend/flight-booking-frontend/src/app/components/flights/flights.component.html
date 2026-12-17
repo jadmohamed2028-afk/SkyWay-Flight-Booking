@@ -1,0 +1,58 @@
+<section class="probootstrap_section">
+  <div class="container">
+
+    <h1 class="text-center mb-5">Available Flights</h1>
+
+    <div class="row">
+
+      <div class="col-md-6 mb-4"
+           *ngFor="let flight of flights">
+
+        <div class="card p-4">
+
+          <h4>{{ flight.airline }}</h4>
+
+          <hr>
+
+          <p>
+            <strong>From:</strong> {{ flight.fromCity }}
+          </p>
+
+          <p>
+            <strong>To:</strong> {{ flight.toCity }}
+          </p>
+
+          <p>
+            <strong>Departure:</strong> {{ flight.departureDate }}
+          </p>
+
+          <p>
+            <strong>Price:</strong> {{ flight.price }} EGP
+          </p>
+
+          <p>
+            <strong>Available Seats:</strong>
+            {{ flight.availableSeats }}
+          </p>
+
+          <button class="btn btn-primary w-100"
+           (click)="bookFlight(flight.id!)">
+            Book Now
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="text-center mt-4"
+         *ngIf="flights.length === 0">
+
+      <h4>No flights found.</h4>
+      <p>Try another destination or date.</p>
+
+    </div>
+
+  </div>
+</section>

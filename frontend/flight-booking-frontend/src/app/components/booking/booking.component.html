@@ -1,0 +1,99 @@
+<section class="probootstrap_section">
+  <div class="container">
+
+    <h1 class="text-center mb-5">Complete Your Booking</h1>
+
+    <div class="row justify-content-center">
+
+      <div class="col-md-8">
+
+        <div class="card p-4 mb-4" *ngIf="flight">
+
+          <h3>Flight Information</h3>
+
+          <hr>
+
+          <p><strong>Airline:</strong> {{ flight.airline }}</p>
+
+          <p><strong>From:</strong> {{ flight.fromCity }}</p>
+
+          <p><strong>To:</strong> {{ flight.toCity }}</p>
+
+          <p><strong>Departure:</strong> {{ flight.departureDate }}</p>
+
+          <p><strong>Price:</strong> {{ flight.price }} EGP</p>
+
+          <p><strong>Available Seats:</strong> {{ flight.availableSeats }}</p>
+
+        </div>
+
+        <div class="card p-4" *ngIf="flight">
+
+          <h3>Passenger Information</h3>
+
+          <hr>
+
+          <form (ngSubmit)="confirmBooking()">
+
+            <div class="form-group mb-3">
+
+              <label>Full Name</label>
+
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="fullName"
+                name="fullName"
+                required>
+
+            </div>
+
+            <div class="form-group mb-3">
+
+              <label>Email</label>
+
+              <input
+                type="email"
+                class="form-control"
+                [(ngModel)]="email"
+                name="email"
+                required>
+
+            </div>
+
+            <div class="form-group mb-4">
+
+              <label>Phone</label>
+
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="phone"
+                name="phone"
+                required>
+
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary w-100"
+              [disabled]="loading">
+
+              {{ loading ? 'Processing...' : 'Confirm Booking' }}
+
+            </button>
+
+          </form>
+
+        </div>
+
+        <div class="alert alert-danger mt-3" *ngIf="message">
+          {{ message }}
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>

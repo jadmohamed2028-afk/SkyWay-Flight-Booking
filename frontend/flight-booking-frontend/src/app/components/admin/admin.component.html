@@ -1,0 +1,227 @@
+<section class="probootstrap_section">
+<button class="btn btn-danger mb-3" (click)="logout()">
+  Logout
+</button>
+  <div class="container">
+
+    <h1 class="text-center mb-3">Admin Dashboard</h1>
+
+    <p class="text-center text-muted mb-5">
+      Manage SkyWay flights
+    </p>
+
+    <!-- Success Message -->
+
+    <div class="alert alert-success" *ngIf="message">
+      {{ message }}
+    </div>
+
+    <!-- Error Message -->
+
+    <div class="alert alert-danger" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Add / Edit Flight Form -->
+
+    <div class="card p-4 mb-5">
+
+      <h3 class="mb-4">
+        {{ isEditing ? 'Edit Flight' : 'Add New Flight' }}
+      </h3>
+
+      <form (ngSubmit)="saveFlight()" #flightForm="ngForm">
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+
+            <label>Airline</label>
+
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="flight.airline"
+              name="airline"
+              required>
+
+          </div>
+
+          <div class="col-md-6 mb-3">
+
+            <label>Departure City</label>
+
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="flight.fromCity"
+              name="fromCity"
+              required>
+
+          </div>
+
+          <div class="col-md-6 mb-3">
+
+            <label>Destination City</label>
+
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="flight.toCity"
+              name="toCity"
+              required>
+
+          </div>
+
+          <div class="col-md-6 mb-3">
+
+            <label>Departure Date</label>
+
+            <input
+              type="datetime-local"
+              class="form-control"
+              [(ngModel)]="flight.departureDate"
+              name="departureDate"
+              required>
+
+          </div>
+
+          <div class="col-md-6 mb-3">
+
+            <label>Ticket Price (EGP)</label>
+
+            <input
+              type="number"
+              class="form-control"
+              [(ngModel)]="flight.price"
+              name="price"
+              min="1"
+              required>
+
+          </div>
+
+          <div class="col-md-6 mb-3">
+
+            <label>Available Seats</label>
+
+            <input
+              type="number"
+              class="form-control"
+              [(ngModel)]="flight.availableSeats"
+              name="availableSeats"
+              min="1"
+              required>
+
+          </div>
+
+        </div>
+
+        <div class="d-flex gap-2 mt-3">
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="flightForm.invalid">
+
+            {{ isEditing ? 'Update Flight' : 'Add Flight' }}
+
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="resetForm()">
+
+            Clear
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+
+    <!-- Flights Table -->
+
+    <div class="card p-4">
+
+      <h3 class="mb-4">Manage Flights</h3>
+
+      <div class="table-responsive">
+
+        <table class="table table-bordered table-striped">
+
+          <thead class="table-dark">
+
+            <tr>
+              <th>ID</th>
+              <th>Airline</th>
+              <th>From</th>
+              <th>To</th>
+              <th>Departure</th>
+              <th>Price</th>
+              <th>Seats</th>
+              <th>Actions</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let item of flights">
+
+              <td>{{ item.id }}</td>
+
+              <td>{{ item.airline }}</td>
+
+              <td>{{ item.fromCity }}</td>
+
+              <td>{{ item.toCity }}</td>
+
+              <td>{{ item.departureDate | date:'short' }}</td>
+
+              <td>{{ item.price }} EGP</td>
+
+              <td>{{ item.availableSeats }}</td>
+
+              <td>
+
+                <button
+                  class="btn btn-warning btn-sm mb-1"
+                  (click)="editFlight(item)">
+
+                  Edit
+
+                </button>
+
+                <button
+                  class="btn btn-danger btn-sm"
+                  (click)="deleteFlight(item.id!)">
+
+                  Delete
+
+                </button>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <div class="text-center mt-3" *ngIf="flights.length === 0">
+
+        <h5>No flights available.</h5>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

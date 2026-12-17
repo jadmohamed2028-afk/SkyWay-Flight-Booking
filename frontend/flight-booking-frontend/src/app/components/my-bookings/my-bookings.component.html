@@ -1,0 +1,78 @@
+<section class="probootstrap_section">
+
+  <div class="container">
+
+    <h1 class="text-center mb-5">My Bookings</h1>
+
+    <div class="table-responsive" *ngIf="bookings.length > 0">
+
+      <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+
+          <tr>
+            <th>Booking ID</th>
+            <th>Passenger</th>
+            <th>Airline</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let booking of bookings">
+
+            <td>{{ booking.id }}</td>
+
+            <td>{{ booking.user.fullName }}</td>
+
+            <td>{{ booking.flight.airline }}</td>
+
+            <td>{{ booking.flight.fromCity }}</td>
+
+            <td>{{ booking.flight.toCity }}</td>
+
+            <td>{{ booking.flight.price }} EGP</td>
+
+            <td>{{ booking.status }}</td>
+
+            <td>
+
+              <button
+                class="btn btn-danger btn-sm"
+                (click)="cancelBooking(booking.id!)">
+
+                Cancel
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="text-center" *ngIf="bookings.length === 0">
+
+      <h4>No bookings yet.</h4>
+
+      <p>Your bookings will appear here.</p>
+
+      <a routerLink="/flights" class="btn btn-primary">
+        Explore Flights
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
